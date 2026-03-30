@@ -1,0 +1,244 @@
+/* ============================================================
+   ONYX – CSS PAGES CATALOGUE
+   ============================================================ */
+
+/* ---- Page Hero ---- */
+.page-hero {
+  position: relative;
+  height: 380px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  margin-top: 0;
+}
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) brightness(0.4);
+  transform: scale(1.05);
+}
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8,8,16,0.3) 0%, rgba(8,8,16,0.7) 60%, var(--bg-primary) 100%);
+}
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 48px 50px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--accent); }
+.breadcrumb a:hover { color: var(--accent-light); }
+.breadcrumb i { font-size: 0.65rem; }
+.page-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
+}
+.page-hero-sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Catalog main ---- */
+.catalog-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 48px 80px;
+}
+
+/* ---- Toolbar ---- */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+.filter-pill:hover {
+  color: #fff;
+  background: rgba(107,75,255,0.15);
+  border-color: rgba(107,75,255,0.3);
+}
+.filter-pill.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(107,75,255,0.4);
+}
+.sort-select-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+.sort-select {
+  appearance: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 9px 36px 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B4BFF' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color var(--transition);
+}
+.sort-select:hover, .sort-select:focus { border-color: var(--accent); }
+
+/* ---- Catalog grid ---- */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 20px;
+}
+.catalog-grid .card {
+  width: 100%;
+}
+
+/* ---- Empty state ---- */
+.catalog-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.catalog-empty i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.4;
+  display: block;
+}
+.catalog-empty p {
+  font-size: 1rem;
+}
+
+/* ---- Genres Big Grid ---- */
+.genres-big-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.genre-big-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.genre-big-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(107,75,255,0.35);
+}
+.genre-big-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease;
+}
+.genre-big-card:hover .genre-big-card-bg { transform: scale(1.08); }
+.genre-big-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(107,75,255,0.55) 0%, rgba(8,8,16,0.75) 100%);
+}
+.genre-big-card-name {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.genre-big-card-emoji {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 1.6rem;
+}
+.genre-big-card-count {
+  position: absolute;
+  top: 16px; left: 16px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.4);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ---- Back button ---- */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+.back-btn:hover {
+  color: #fff;
+  background: rgba(107,75,255,0.15);
+  border-color: var(--accent);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .catalog-main { padding: 32px 24px 60px; }
+  .page-hero-content { padding: 0 24px 40px; }
+}
+@media (max-width: 768px) {
+  .page-hero { height: 280px; }
+  .catalog-main { padding: 24px 16px 50px; }
+  .page-hero-content { padding: 0 16px 32px; }
+  .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .genres-big-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .filter-pills { gap: 6px; }
+  .filter-pill { padding: 7px 14px; font-size: 0.8rem; }
+}
+@media (max-width: 480px) {
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+  .genres-big-grid { grid-template-columns: repeat(2, 1fr); }
+}
